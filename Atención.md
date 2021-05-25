@@ -17,7 +17,9 @@ geometry_msgs/PointStamped[] attention_points
 
 Existen los siguientes nodos BT de atención, cuya función en crear y enviar los puntos de atención al componente de la atención:
 
-| **BT Node**       | **Ports**                              | **Description**                             |
-|---------------|:----------------------------------:|:---------------------------------------:|
-|Scan           |in: ${mode} <br> [String]                | Mueve la cabeza escaneado los alrededores del robot. <br>modes=[floor_near]  |
-|Track          |in: ${point}<br> [geometry_msgs::msg::PointStamped] | Mueve la cabeza siguiendo un punto |
+![](https://github.com/gentlebots/gentlebots/blob/main/wiki_figures/Atencion_BTs.png)
+
+| **BT Node**       | **Ports**                              | **Description**                             | **Completado**| 
+|---------------|:----------------------------------:|:---------------------------------------:|:--|
+|Scan           |in: ${mode} <br> [String]                | Mueve la cabeza escaneado los alrededores del robot. <br>modos disponibles: [floor_near]  | 30% <br> Faltarían algunos modos |
+|Track          |in: ${point}<br> [geometry_msgs::msg::PointStamped] | Mueve la cabeza siguiendo un punto | 100%|
