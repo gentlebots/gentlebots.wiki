@@ -22,7 +22,7 @@ En esta figura, la linea verde entre nodos BT será conexiones sus puertos. Las 
            <GetWPPose name="get_waypoint" wp_id="${arg3} wp_pose="${wp_pose}/>
            <Parallel success_threshold=1 failure_threshold=1>
                <Move name="move" goal="${wp_pose}"/>
-               <Scan mode="scan_near/>
+               <Scan mode="scan_near"/>
            </Parallel>
        </Sequence>
     </BehaviorTree>
@@ -30,6 +30,43 @@ En esta figura, la linea verde entre nodos BT será conexiones sus puertos. Las 
 ```
 
 Desde cualquier sitio, incluso dentro de los nodos BT también se podrá acceder al grafo que contienen la representación del mundo y las percepciones.
+
+## Ejecución de un Behavior Tree
+
+Durante el desarrollo de las pruebas vamos a crear los Behavior Trees correspondientes a cada acción PDDL, y los nodos BT que puedes encontrar en ellos. Al desarrollar un nodo BT debemos hacerlo lo suficientemente general para poder usarlo en diferentes Behavior Trees, o en varias partes de un mismo Behavior Tree.
+
+Para facilitar el desarrollo de BTs y nodos BT, tenemos una herramienta [en este paquete](https://github.com/gentlebots/gb_common/tree/main/gb_behavior_tree) que ejecuta un BT sin necesidad de arrancar toda la maquinaria de PlanSys2. Sería normal que durante el desarrollo de un nodo BT, tengamos un Behavior Tree que solo ejecutara este nodo BT, por ejemplo.
+
+La forma de ejecutar un BT es simple. Necesitamos:
+1. Un fichero XML con el Behavior Tree. Ej:
+```
+<root main_tree_to_execute = "MainTree" >
+   <BehaviorTree ID="MainTree">
+     <Move name="move" goal="${arg1}"/>
+     <Scan  name="scan" mode="floor_near"/>
+   </BehaviorTree>
+</root>
+```
+2. Un fichero yaml con un parámetros `plugins` con el nombre de los nodos BT que se van a usar. El nombre de los nodos BT se lo diste en el CMakeLists.txt del paquete que los contiene. Con que estén compilados en el mismo workspace, ya lo encontrará. Ejemplo:
+```
+bt_executor_node:
+  ros__parameters:
+    plugins:
+      - gb_attention_track_bt_node
+      - gb_attention_scan_bt_node
+      - gb_navigation_move_bt_node
+```
+3. Como este behavior tree se supone que irá dentro de una acción, como por ejemplo `move kitchen bedroom`, es necesario que estos argumentos lleguen al BT. Esto PlanSys2 lo hace por medio de las entradas `arg0, arg1,...argN` de la blackboard. En este caso, se los vamos a pasar por la linea de comandos al ejecutar este programa.
+
+```
+fmrico@argo:~/ros/ros2/gentlebots_ws$ ros2 run gb_behavior_tree bt_executor kitchen bedroom --ros-args --params-file install/gb_behavior_tree/share/gb_behavior_tree/config/default.yaml -p "bt_xml_file:=/home/fmrico/ros/ros2/gentlebots_ws/bt_example_1.xml"
+[INFO] [1621755781.384320262] [bt_executor_node]: plugin: [gb_attention_track_bt_node]
+[INFO] [1621755781.385680634] [bt_executor_node]: plugin: [gb_attention_scan_bt_node]
+[INFO] [1621755781.385680634] [bt_executor_node]: plugin: [gb_navigation_move_bt_node]
+[INFO] [1621755781.387013942] [bt_executor_node]: set arg0 = [kitchen]
+[INFO] [1621755781.387031478] [bt_executor_node]: set arg1 = [bedroom]
+[INFO] [1621755781.387041866] [bt_executor_node]: bt_xml_file: [/home/fmrico/ros/ros2/gentlebots_ws/bt_example_1.xml]
+```
 
 ## Componentes de la arquitectura
 
