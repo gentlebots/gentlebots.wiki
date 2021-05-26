@@ -73,8 +73,8 @@ fmrico@argo:~/ros/ros2/gentlebots_ws$ ros2 run gb_behavior_tree bt_executor kitc
 * [World Model](https://github.com/gentlebots/gentlebots/wiki/World-Model)
 * [Atención](https://github.com/gentlebots/gentlebots/wiki/Atenci%C3%B3n)
 * [Percepción](https://github.com/gentlebots/gentlebots/wiki/Percepci%C3%B3n)
-* Navegación
-* Manipulación
+* [Navegación](https://github.com/gentlebots/gentlebots/wiki/Navegaci%C3%B3n)
+* [Manipulación](https://github.com/gentlebots/gentlebots/wiki/Manipulaci%C3%B3n)
 
 ## Pruebas de la RoboCup
 
