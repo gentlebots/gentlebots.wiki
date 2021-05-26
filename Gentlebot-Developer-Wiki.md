@@ -70,8 +70,8 @@ fmrico@argo:~/ros/ros2/gentlebots_ws$ ros2 run gb_behavior_tree bt_executor kitc
 
 ## Componentes de la arquitectura
 
-* [Atención](https://github.com/gentlebots/gentlebots/wiki/Atenci%C3%B3n)
 * [World Model](https://github.com/gentlebots/gentlebots/wiki/World-Model)
+* [Atención](https://github.com/gentlebots/gentlebots/wiki/Atenci%C3%B3n)
 * Percepción
 * Navegación
 * Manipulación
