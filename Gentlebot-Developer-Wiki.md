@@ -75,7 +75,6 @@ fmrico@argo:~/ros/ros2/gentlebots_ws$ ros2 run gb_behavior_tree bt_executor kitc
 * Percepción
 * Navegación
 * Manipulación
-* Grafo de Conocimiento
 
 ## Pruebas de la RoboCup
 
