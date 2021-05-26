@@ -34,6 +34,7 @@ Desde cualquier sitio, incluso dentro de los nodos BT también se podrá acceder
 ## Componentes de la arquitectura
 
 * [Atención](https://github.com/gentlebots/gentlebots/wiki/Atenci%C3%B3n)
+* World Model
 * Percepción
 * Navegación
 * Manipulación
